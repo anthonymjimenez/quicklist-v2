@@ -1,18 +1,15 @@
-import React, { useState, useContext } from "react";
-import { ItemContext } from "../context/Items/ItemContext";
+import { useState } from "react";
+import { useAppState } from "../state/app-state";
 import { Form, Input, Button } from "reactstrap";
 
 const EditCategoryForm = ({ category, setEdit }) => {
-  let [title, setTitle] = useState(category?.title);
-  const { updateCategory } = useContext(ItemContext);
+  const [title, setTitle] = useState(category?.title);
+  const { updateCategory } = useAppState();
   return (
     <Form
-      onSubmit={(e) => {
+      onSubmit={async (e) => {
         e.preventDefault();
-        updateCategory(category._id, {
-          title: title,
-        });
-        setEdit(false);
+        if (await updateCategory(category._id, { title })) setEdit(false);
       }}
     >
       <h2>

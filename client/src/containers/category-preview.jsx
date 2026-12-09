@@ -1,5 +1,5 @@
 import { ListGroup, ListGroupItem } from "reactstrap";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { hideBrokenImage } from "../utils/format";
 const CategoryPreview = ({ category }) => {
   return (

@@ -4,4 +4,5 @@ import Item from "./item";
 import Categories from "./categories";
 import Category from "./category";
 import MainMode from "./main-mode";
-export { Home, Create, Category, Categories, Item, MainMode };
+import NotFound from "./not-found";
+export { Home, Create, Category, Categories, Item, MainMode, NotFound };

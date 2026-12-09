@@ -1,23 +1,18 @@
-import React, { useState, useContext } from "react";
-import { ItemContext } from "../context/Items/ItemContext";
+import { useState } from "react";
+import { useAppState } from "../state/app-state";
 import { Form, Media, Input, Button } from "reactstrap";
 import { hideBrokenImage } from "../utils/format";
 
 const EditItemForm = ({ item, setEdit }) => {
-  let [description, setDescription] = useState(item?.description ?? "");
-  let [title, setTitle] = useState(item?.title ?? "");
-  let [price, setPrice] = useState(item?.price ?? "");
-  const { updateItem } = useContext(ItemContext);
+  const [description, setDescription] = useState(item?.description ?? "");
+  const [title, setTitle] = useState(item?.title ?? "");
+  const [price, setPrice] = useState(item?.price ?? "");
+  const { updateItem } = useAppState();
   return (
     <Form
-      onSubmit={(e) => {
+      onSubmit={async (e) => {
         e.preventDefault();
-        updateItem(item._id, {
-          description: description,
-          title: title,
-          price: price,
-        });
-        setEdit(false);
+        if (await updateItem(item._id, { description, title, price })) setEdit(false);
       }}
     >
       <h2>

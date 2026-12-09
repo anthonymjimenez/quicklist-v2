@@ -1,33 +1,16 @@
-import { NavLink } from "react-router-dom";
-import React from "react";
+import { NavLink } from "react-router";
 
 const MainNav = () => (
-  <div className="navbar-nav mr-auto">
-    <NavLink
-      to="/"
-      exact
-      className="nav-link"
-      activeClassName="router-link-exact-active"
-    >
+  <div className="navbar-nav me-auto">
+    <NavLink to="/" end className="nav-link">
       Home
     </NavLink>
-    <NavLink
-      to="/create"
-      exact
-      className="nav-link"
-      activeClassName="router-link-exact-active"
-    >
+    <NavLink to="/create" end className="nav-link">
       Create
     </NavLink>
-    <NavLink
-      to="/categories"
-      exact
-      className="nav-link"
-      activeClassName="router-link-exact-active"
-    >
+    <NavLink to="/categories" end className="nav-link">
       Lists
     </NavLink>
-    {/* add about page  */}
   </div>
 );
 

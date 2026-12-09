@@ -5,11 +5,11 @@ import {
   IoAddSharp,
 } from "react-icons/io5";
 import { Button, Tooltip } from "reactstrap";
-import React, { useContext, useState } from "react";
-import { ItemContext } from "../context/Items/ItemContext";
+import { useState } from "react";
+import { useAppState } from "../state/app-state";
 
 const ItemIcons = ({ setEdit, setItemModal, setDeleteItemModal, item }) => {
-  let { autoUpdateItem } = useContext(ItemContext);
+  const { autoUpdateItem } = useAppState();
   let [autoUpdateToggle, setAutoUpdateToggle] = useState(false);
   let [editToggle, setEditToggle] = useState(false);
   let [addItemToggle, setAddItemToggle] = useState(false);
@@ -21,7 +21,7 @@ const ItemIcons = ({ setEdit, setItemModal, setDeleteItemModal, item }) => {
   };
   return (
     <div className="mt-2">
-      <span href="#" id="TooltipAutoUpdate">
+      <span id="TooltipAutoUpdate">
         <Tooltip
           placement="top"
           isOpen={autoUpdateToggle}
@@ -40,7 +40,7 @@ const ItemIcons = ({ setEdit, setItemModal, setDeleteItemModal, item }) => {
           <IoReloadCircleSharp />
         </Button>
       </span>
-      <span href="#" id="TooltipEdit">
+      <span id="TooltipEdit">
         <Tooltip
           placement="top"
           isOpen={editToggle}
@@ -58,7 +58,7 @@ const ItemIcons = ({ setEdit, setItemModal, setDeleteItemModal, item }) => {
           <IoPencilSharp />
         </Button>
       </span>
-      <span href="#" id="TooltipAddItems">
+      <span id="TooltipAddItems">
         <Tooltip
           placement="top"
           isOpen={addItemToggle}
@@ -76,7 +76,7 @@ const ItemIcons = ({ setEdit, setItemModal, setDeleteItemModal, item }) => {
           <IoAddSharp />
         </Button>
       </span>
-      <span href="#" id="TooltipDeleteItem">
+      <span id="TooltipDeleteItem">
         <Tooltip
           placement="top"
           isOpen={deleteItemToggle}

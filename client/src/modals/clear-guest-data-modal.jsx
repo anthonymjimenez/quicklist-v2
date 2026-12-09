@@ -1,16 +1,15 @@
-import React, { useContext } from "react";
 import { Button, Modal, ModalHeader, ModalBody, ModalFooter } from "reactstrap";
-import { useHistory } from "react-router-dom";
-import { ItemContext } from "../context/Items/ItemContext";
+import { useNavigate } from "react-router";
+import { useAppState } from "../state/app-state";
 
 const ClearGuestDataModal = ({ close }) => {
-  const { clearGuestData } = useContext(ItemContext);
-  const history = useHistory();
+  const { clearGuestData } = useAppState();
+  const navigate = useNavigate();
 
   const confirm = async () => {
     await clearGuestData();
     close();
-    history.push("/");
+    navigate("/");
   };
 
   return (

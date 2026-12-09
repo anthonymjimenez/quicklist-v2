@@ -1,21 +1,14 @@
+import { useState } from "react";
 import { Nav, NavItem, NavLink, TabContent, TabPane } from "reactstrap";
-import { ItemContext } from "../context/Items/ItemContext";
 import ErrorMessage from "../components/error-message";
-import { useState, useEffect, useContext } from "react";
-import AddItemCategoriesTab from "./add-item-categories-tab";
-import RemoveItemCategoriesTab from "./remove-item-categories-tab";
-// CONSIDER making add-item-categories-tab && remove-item-categories-tab into one component
+import { ERROR_SCOPE, useAppState } from "../state/app-state";
+import ItemCategoriesTab from "./item-categories-tab";
 
-const ItemCategoriesModalTabs = ({ item }) => {
+const ItemCategoriesModalTabs = ({ item, onSaved }) => {
   const [activeTab, setActiveTab] = useState("1");
-  const { itemError, clearErrors } = useContext(ItemContext);
-  const [message, setMessage] = useState("");
+  const { categories, addItemCategories, removeItemCategories, errorFor } = useAppState();
+  const isIn = ({ _id }) => item.categories.includes(_id);
 
-  useEffect(() => {
-    itemError.id === "ITEM_ERROR"
-      ? setMessage(itemError.message)
-      : setMessage(false);
-  }, [itemError]);
   return (
     <div>
       <Nav tabs>
@@ -38,13 +31,23 @@ const ItemCategoriesModalTabs = ({ item }) => {
       </Nav>
       <TabContent activeTab={activeTab}>
         <TabPane tabId="1">
-          <AddItemCategoriesTab item={item} clearErrors={clearErrors} />
+          <ItemCategoriesTab
+            item={item}
+            categories={categories.filter((category) => !isIn(category))}
+            save={addItemCategories}
+            onSaved={onSaved}
+          />
         </TabPane>
         <TabPane tabId="2">
-          <RemoveItemCategoriesTab item={item} clearErrors />
+          <ItemCategoriesTab
+            item={item}
+            categories={categories.filter(isIn)}
+            save={removeItemCategories}
+            onSaved={onSaved}
+          />
         </TabPane>
       </TabContent>
-      <ErrorMessage message={message} />
+      <ErrorMessage message={errorFor(ERROR_SCOPE.ITEM)} />
     </div>
   );
 };

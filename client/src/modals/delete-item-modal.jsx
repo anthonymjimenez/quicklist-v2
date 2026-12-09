@@ -1,12 +1,11 @@
-import React, { useContext } from "react";
 import { Button, Modal, ModalHeader, ModalBody, ModalFooter } from "reactstrap";
-import { ItemContext } from "../context/Items/ItemContext";
-import { useHistory } from "react-router-dom";
+import { useAppState } from "../state/app-state";
+import { useNavigate } from "react-router";
 
 const DeleteItemModal = ({ setModal, modal, itemId }) => {
   const toggle = () => setModal(false);
-  let { deleteItem } = useContext(ItemContext);
-  let history = useHistory();
+  const { deleteItem } = useAppState();
+  const navigate = useNavigate();
 
   return (
     <div>
@@ -20,7 +19,7 @@ const DeleteItemModal = ({ setModal, modal, itemId }) => {
               // Leaving first can cancel the request before it's sent.
               const deleted = await deleteItem(itemId);
               if (deleted) {
-                history.push("/categories");
+                navigate("/categories");
               } else {
                 toggle();
               }

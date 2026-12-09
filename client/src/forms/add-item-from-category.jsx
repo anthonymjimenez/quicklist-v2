@@ -1,24 +1,19 @@
+import { useState } from "react";
 import { Button, Form } from "reactstrap";
-import { useState, useContext } from "react";
-import { ItemContext } from "../context/Items/ItemContext";
 import CreateItem from "../form-components/create-item";
+import { useAppState } from "../state/app-state";
 
-const AddItemFromCategory = ({ category = null, clearErrors }) => {
-  let [url, setUrl] = useState("");
+const AddItemFromCategory = ({ category }) => {
+  const [url, setUrl] = useState("");
+  const { postItem } = useAppState();
 
-  const { postItem } = useContext(ItemContext);
-
-  let post = async (e) => {
+  const submit = async (e) => {
     e.preventDefault();
-    clearErrors();
-    const saved = await postItem({
-      url: url,
-      categories: [category._id],
-    });
-    if (saved) setUrl("");
+    if (await postItem({ url, categories: [category._id] })) setUrl("");
   };
+
   return (
-    <Form onSubmit={(e) => post(e)}>
+    <Form onSubmit={submit}>
       <CreateItem setUrl={setUrl} url={url} />
       <Button>Submit</Button>
     </Form>

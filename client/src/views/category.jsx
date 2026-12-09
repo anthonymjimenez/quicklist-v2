@@ -1,6 +1,6 @@
-import React, { useEffect, useContext, useState } from "react";
-import { useParams } from "react-router-dom";
-import { ItemContext } from "../context/Items/ItemContext";
+import { useState } from "react";
+import { useParams } from "react-router";
+import { ERROR_SCOPE, useAppState } from "../state/app-state";
 import ItemList from "../containers/item-list";
 import AddItemFromCategory from "../forms/add-item-from-category";
 import ErrorMessage from "../components/error-message";
@@ -10,26 +10,20 @@ import DeleteCategoryModal from "../modals/delete-category-modal";
 import Loading from "../components/loading";
 
 const Category = () => {
-  let { id } = useParams();
-  let { categories, itemError, clearErrors, loading } = useContext(ItemContext);
+  const { id } = useParams();
+  const { ready, categories, errorFor, loading } = useAppState();
 
   const category = categories.find((cat) => cat._id === id);
-  let [message, setMessage] = useState("");
-  let [edit, setEdit] = useState(false);
-  let [deleteCategoryModal, setDeleteCategoryModal] = useState(false);
+  const [edit, setEdit] = useState(false);
+  const [deleteCategoryModal, setDeleteCategoryModal] = useState(false);
 
-  useEffect(() => {
-    itemError.id === "POST_ITEM_ERROR"
-      ? setMessage(itemError.message)
-      : setMessage(false);
-  }, [itemError]);
-
+  if (!ready) return null;
   if (!category) return <p>This list isn't available.</p>;
 
   return (
     <>
-      <AddItemFromCategory category={category} clearErrors={clearErrors} />
-      <ErrorMessage message={message} />
+      <AddItemFromCategory category={category} />
+      <ErrorMessage message={errorFor(ERROR_SCOPE.ADD, ERROR_SCOPE.CATEGORY)} />
       {loading && <Loading loading={loading} />}
       <h1>
         {" "}

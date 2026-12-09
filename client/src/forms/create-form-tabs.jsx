@@ -1,20 +1,14 @@
-import { useState, useEffect, useContext } from "react";
+import { useState } from "react";
 import CreateItemTab from "./create-item-tab";
 import CreateCategoryTab from "./create-category-tab";
 import { Nav, NavItem, NavLink, TabContent, TabPane } from "reactstrap";
-import { ItemContext } from "../context/Items/ItemContext";
+import { ERROR_SCOPE, useAppState } from "../state/app-state";
 import ErrorMessage from "../components/error-message";
 import Loading from "../components/loading";
 const CreateFormTabs = () => {
   const [activeTab, setActiveTab] = useState("1");
-  const { itemError, clearErrors, loading } = useContext(ItemContext);
-  const [message, setMessage] = useState("");
+  const { errorFor, loading } = useAppState();
 
-  useEffect(() => {
-    itemError.id === "POST_CATEGORY_ERROR" || itemError.id === "POST_ITEM_ERROR"
-      ? setMessage(itemError.message)
-      : setMessage(false);
-  }, [itemError]);
   return (
     <div>
       <Nav tabs>
@@ -37,13 +31,13 @@ const CreateFormTabs = () => {
       </Nav>
       <TabContent activeTab={activeTab}>
         <TabPane tabId="1">
-          <CreateItemTab clearErrors={clearErrors} />
+          <CreateItemTab />
         </TabPane>
         <TabPane tabId="2">
-          <CreateCategoryTab clearErrors={clearErrors} />
+          <CreateCategoryTab />
         </TabPane>
       </TabContent>
-      <ErrorMessage message={message} />
+      <ErrorMessage message={errorFor(ERROR_SCOPE.ADD)} />
       <Loading loading={loading} />
     </div>
   );

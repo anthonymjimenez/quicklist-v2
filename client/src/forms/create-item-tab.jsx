@@ -1,28 +1,26 @@
+import { useState } from "react";
 import { Button, Form } from "reactstrap";
-import { useState, useContext } from "react";
-import { ItemContext } from "../context/Items/ItemContext";
 import AddCategories from "../form-components/add-categories";
 import CreateItem from "../form-components/create-item";
+import { useAppState } from "../state/app-state";
 
-const CreateItemTab = ({ category = null, clearErrors }) => {
-  let [categoryArray, setCategories] = useState([]);
-  let [url, setUrl] = useState("");
-  const { categories, postItem } = useContext(ItemContext);
+const CreateItemTab = () => {
+  const [selected, setSelected] = useState([]);
+  const [url, setUrl] = useState("");
+  const { categories, postItem } = useAppState();
 
-  let post = async (e) => {
+  const submit = async (e) => {
     e.preventDefault();
-    clearErrors();
-
-    const saved = await postItem({
-      url: url,
-      categories: categoryArray,
-    });
-    if (saved) setUrl("");
+    if (await postItem({ url, categories: selected })) {
+      setUrl("");
+      setSelected([]);
+    }
   };
+
   return (
-    <Form onSubmit={(e) => post(e)}>
+    <Form onSubmit={submit}>
       <CreateItem setUrl={setUrl} url={url} />
-      <AddCategories categories={categories} setCategories={setCategories} />
+      <AddCategories categories={categories} selected={selected} setSelected={setSelected} />
       <Button>Submit</Button>
     </Form>
   );

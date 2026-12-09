@@ -1,10 +1,11 @@
-import { useContext } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import CategoryList from "../containers/category-list";
-import { ItemContext } from "../context/Items/ItemContext";
+import { useAppState } from "../state/app-state";
 
 const Categories = () => {
-  const { categories } = useContext(ItemContext);
+  const { ready, categories } = useAppState();
+
+  if (!ready) return null;
 
   if (categories.length === 0) {
     return (

@@ -10,7 +10,7 @@ const ItemModal = ({ setModal, modal, item }) => {
       <Modal isOpen={modal} toggle={toggle}>
         <ModalHeader toggle={toggle}>Manage lists</ModalHeader>
         <ModalBody>
-          <ItemCategoriesModalTabs item={item} />
+          <ItemCategoriesModalTabs item={item} onSaved={toggle} />
         </ModalBody>
         <ModalFooter>
           <Button color="secondary" onClick={toggle}>

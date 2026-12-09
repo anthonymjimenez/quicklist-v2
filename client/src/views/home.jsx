@@ -1,19 +1,13 @@
-import React, { useContext, useEffect, useState } from "react";
 import { Media } from "reactstrap";
 import ItemCard from "../components/item-card";
 import PublicItem from "../forms/public-item";
-import { ItemContext } from "../context/Items/ItemContext";
+import { ERROR_SCOPE, useAppState } from "../state/app-state";
 import ErrorMessage from "../components/error-message";
 import Loading from "../components/loading";
 
 const Home = () => {
-  let { publicItem, itemError, loading } = useContext(ItemContext);
-  let [message, setMessage] = useState(false);
-  useEffect(() => {
-    itemError.id === "PUBLIC_ERROR"
-      ? setMessage(itemError.message)
-      : setMessage(false);
-  }, [itemError]);
+  const { publicItem, errorFor, loading } = useAppState();
+
   return (
     <div className="home-page">
       <Media
@@ -29,7 +23,7 @@ const Home = () => {
       <PublicItem />
       <br />
       {loading && <Loading loading={loading} />}
-      <ErrorMessage message={message} />
+      <ErrorMessage message={errorFor(ERROR_SCOPE.PREVIEW)} />
       {publicItem && (
         <>
           <h4>

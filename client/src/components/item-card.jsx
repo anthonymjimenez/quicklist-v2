@@ -8,7 +8,7 @@ import {
   CardSubtitle,
   CardLink,
 } from "reactstrap";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { formatPrice, hideBrokenImage } from "../utils/format";
 
 const ItemCard = ({ item, isPublic = false }) => {

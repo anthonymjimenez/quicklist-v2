@@ -1,9 +1,8 @@
 import ItemForm from "../forms/create-form-tabs";
-import { ItemContext } from "../context/Items/ItemContext";
-import React, { useContext } from "react";
+import { useAppState } from "../state/app-state";
 import CategoryList from "../containers/category-list";
 const Create = () => {
-  const { newlyUpdatedCategories } = useContext(ItemContext);
+  const { newlyUpdatedCategories } = useAppState();
 
   return (
     <>

@@ -1,20 +1,19 @@
+import { useState } from "react";
 import { Button, Form } from "reactstrap";
-import { ItemContext } from "../context/Items/ItemContext";
-import { useState, useContext } from "react";
 import CreateItem from "../form-components/create-item";
+import { useAppState } from "../state/app-state";
 
 const PublicItem = () => {
-  let [url, setUrl] = useState("");
-  const { getPublicItem, clearErrors } = useContext(ItemContext);
+  const [url, setUrl] = useState("");
+  const { getPublicItem } = useAppState();
+
+  const submit = (e) => {
+    e.preventDefault();
+    getPublicItem({ url });
+  };
 
   return (
-    <Form
-      onSubmit={(e) => {
-        clearErrors();
-        e.preventDefault();
-        getPublicItem({ url: url });
-      }}
-    >
+    <Form onSubmit={submit}>
       <CreateItem setUrl={setUrl} url={url} />
       <Button className="m-1">Submit</Button>
     </Form>

@@ -1,6 +1,6 @@
-import React, { useContext, useState } from "react";
-import { useParams } from "react-router-dom";
-import { ItemContext } from "../context/Items/ItemContext";
+import { useState } from "react";
+import { useParams } from "react-router";
+import { ERROR_SCOPE, useAppState } from "../state/app-state";
 import EditItemForm from "../forms/edit-item-form";
 import ItemShow from "../components/item-show";
 import ItemModal from "../modals/item-modal";
@@ -9,24 +9,22 @@ import DeleteItemModal from "../modals/delete-item-modal";
 import ErrorMessage from "../components/error-message";
 
 const Item = () => {
-  let { id } = useParams();
-  let { items, categories, loading, itemError } = useContext(ItemContext);
-  let [edit, setEdit] = useState(false);
-  let [itemCategoriesModal, setItemCategoriesModal] = useState(false);
-  let [deleteItemModal, setDeleteItemModal] = useState(false);
-  // Derived on every render, so it's correct whichever loads first: items or lists.
+  const { id } = useParams();
+  const { ready, items, categories, loading, errorFor } = useAppState();
+  const [edit, setEdit] = useState(false);
+  const [itemCategoriesModal, setItemCategoriesModal] = useState(false);
+  const [deleteItemModal, setDeleteItemModal] = useState(false);
   const item = items.find(({ _id }) => _id === id);
   const itemCategories = categories.filter((category) =>
     item?.categories?.includes(category._id)
   );
 
+  if (!ready) return null;
   if (!item) return <p>This item isn't available.</p>;
 
   return (
     <div>
-      <ErrorMessage
-        message={itemError.id === "ITEM_ERROR" && itemError.message}
-      />
+      <ErrorMessage message={errorFor(ERROR_SCOPE.ITEM)} />
       {!edit ? (
         <ItemShow
           item={item}

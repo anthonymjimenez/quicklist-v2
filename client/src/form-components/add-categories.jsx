@@ -1,18 +1,30 @@
-import { FormGroup, Label } from "reactstrap";
-import { Multiselect } from "multiselect-react-dropdown";
+import { FormGroup, Input, Label } from "reactstrap";
 
-const AddCategories = ({ categories, setCategories }) => (
-  <FormGroup>
-    <Label for="categories">Quick Lists</Label>
+const AddCategories = ({ categories, selected, setSelected }) => {
+  const toggle = (id) =>
+    setSelected(
+      selected.includes(id) ? selected.filter((other) => other !== id) : [...selected, id]
+    );
 
-    <Multiselect
-      onSelect={(e) => setCategories(e.map(({ _id }) => _id))}
-      onRemove={(e) => setCategories(e.map(({ _id }) => _id))}
-      placeholder={""}
-      options={categories} // clean up categories, title is now required
-      displayValue="title"
-    />
-  </FormGroup>
-);
+  return (
+    <FormGroup tag="fieldset">
+      <legend className="fs-6">Quick Lists</legend>
+      {categories.length === 0 && <p className="text-muted">No lists to choose from.</p>}
+      {categories.map(({ _id, title }) => (
+        <FormGroup check key={_id}>
+          <Input
+            type="checkbox"
+            id={`list-${_id}`}
+            checked={selected.includes(_id)}
+            onChange={() => toggle(_id)}
+          />
+          <Label check for={`list-${_id}`}>
+            {title}
+          </Label>
+        </FormGroup>
+      ))}
+    </FormGroup>
+  );
+};
 
 export default AddCategories;
