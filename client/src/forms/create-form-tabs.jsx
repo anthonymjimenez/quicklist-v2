@@ -29,7 +29,7 @@ const CreateFormTabs = () => {
           </NavLink>
         </NavItem>
       </Nav>
-      <TabContent activeTab={activeTab}>
+      <TabContent className="form-panel" activeTab={activeTab}>
         <TabPane tabId="1">
           <CreateItemTab />
         </TabPane>
@@ -37,8 +37,10 @@ const CreateFormTabs = () => {
           <CreateCategoryTab />
         </TabPane>
       </TabContent>
-      <ErrorMessage message={errorFor(ERROR_SCOPE.ADD)} />
-      <Loading loading={loading} />
+      <div className="mt-3">
+        <ErrorMessage message={errorFor(ERROR_SCOPE.ADD)} />
+        <Loading loading={loading} />
+      </div>
     </div>
   );
 };

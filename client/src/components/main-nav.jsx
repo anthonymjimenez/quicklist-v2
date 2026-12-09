@@ -1,7 +1,7 @@
 import { NavLink } from "react-router";
 
 const MainNav = () => (
-  <div className="navbar-nav me-auto">
+  <div className="navbar-nav">
     <NavLink to="/" end className="nav-link">
       Home
     </NavLink>

@@ -16,9 +16,12 @@ const Categories = () => {
   }
 
   return (
-    <div>
+    <>
+      <div className="page-header">
+        <h1>Your lists</h1>
+      </div>
       <CategoryList categories={categories} />
-    </div>
+    </>
   );
 };
 

@@ -17,7 +17,7 @@ const ItemCategoriesModalTabs = ({ item, onSaved }) => {
             className={activeTab === "1" ? "active" : ""}
             onClick={() => setActiveTab("1")}
           >
-            Add Item To Categories
+            Add to lists
           </NavLink>
         </NavItem>
         <NavItem>
@@ -25,16 +25,17 @@ const ItemCategoriesModalTabs = ({ item, onSaved }) => {
             className={activeTab === "2" ? "active" : ""}
             onClick={() => setActiveTab("2")}
           >
-            Remove Item From Categories
+            Remove from lists
           </NavLink>
         </NavItem>
       </Nav>
-      <TabContent activeTab={activeTab}>
+      <TabContent className="pt-3" activeTab={activeTab}>
         <TabPane tabId="1">
           <ItemCategoriesTab
             item={item}
             categories={categories.filter((category) => !isIn(category))}
             save={addItemCategories}
+            buttonText="Add"
             onSaved={onSaved}
           />
         </TabPane>
@@ -43,6 +44,7 @@ const ItemCategoriesModalTabs = ({ item, onSaved }) => {
             item={item}
             categories={categories.filter(isIn)}
             save={removeItemCategories}
+            buttonText="Remove"
             onSaved={onSaved}
           />
         </TabPane>

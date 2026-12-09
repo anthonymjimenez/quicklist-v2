@@ -1,12 +1,12 @@
 import { useState } from "react";
 import { useParams } from "react-router";
-import { ERROR_SCOPE, useAppState } from "../state/app-state";
-import EditItemForm from "../forms/edit-item-form";
-import ItemShow from "../components/item-show";
-import ItemModal from "../modals/item-modal";
-import ItemIcons from "../containers/item-icons";
-import DeleteItemModal from "../modals/delete-item-modal";
 import ErrorMessage from "../components/error-message";
+import ItemShow from "../components/item-show";
+import ItemIcons from "../containers/item-icons";
+import EditItemForm from "../forms/edit-item-form";
+import DeleteItemModal from "../modals/delete-item-modal";
+import ItemModal from "../modals/item-modal";
+import { ERROR_SCOPE, useAppState } from "../state/app-state";
 
 const Item = () => {
   const { id } = useParams();
@@ -15,31 +15,34 @@ const Item = () => {
   const [itemCategoriesModal, setItemCategoriesModal] = useState(false);
   const [deleteItemModal, setDeleteItemModal] = useState(false);
   const item = items.find(({ _id }) => _id === id);
-  const itemCategories = categories.filter((category) =>
-    item?.categories?.includes(category._id)
-  );
 
   if (!ready) return null;
   if (!item) return <p>This item isn't available.</p>;
 
+  const itemCategories = categories.filter(({ _id }) => item.categories.includes(_id));
+
   return (
     <div>
       <ErrorMessage message={errorFor(ERROR_SCOPE.ITEM)} />
-      {!edit ? (
+      {edit ? (
+        <EditItemForm item={item} setEdit={setEdit} />
+      ) : (
         <ItemShow
           item={item}
           loading={loading}
           itemCategories={itemCategories}
+          actions={
+            <ItemIcons
+              setEdit={setEdit}
+              setDeleteItemModal={setDeleteItemModal}
+              setItemModal={setItemCategoriesModal}
+              item={item}
+            />
+          }
         />
-      ) : (
-        <EditItemForm item={item} setEdit={setEdit} />
       )}
       {itemCategoriesModal && (
-        <ItemModal
-          item={item}
-          setModal={setItemCategoriesModal}
-          modal={itemCategoriesModal}
-        />
+        <ItemModal item={item} setModal={setItemCategoriesModal} modal={itemCategoriesModal} />
       )}
       {deleteItemModal && (
         <DeleteItemModal
@@ -48,13 +51,6 @@ const Item = () => {
           itemId={item._id}
         />
       )}
-
-      <ItemIcons
-        setEdit={setEdit}
-        setDeleteItemModal={setDeleteItemModal}
-        setItemModal={setItemCategoriesModal}
-        item={item}
-      />
     </div>
   );
 };

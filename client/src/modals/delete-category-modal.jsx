@@ -11,10 +11,10 @@ const DeleteCategoryModal = ({ setModal, modal, categoryId }) => {
     <div>
       <Modal isOpen={modal} toggle={toggle}>
         <ModalHeader toggle={toggle}>Delete</ModalHeader>
-        <ModalBody>Are you sure you want to delete this Category?</ModalBody>
+        <ModalBody>Are you sure you want to delete this list?</ModalBody>
         <ModalFooter>
           <Button
-            color="primary"
+            color="danger"
             onClick={async () => {
               // Leaving first can cancel the request before it's sent.
               const deleted = await deleteCategory(categoryId);

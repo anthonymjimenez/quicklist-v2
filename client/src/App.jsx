@@ -7,7 +7,6 @@ import GuestBanner from "./components/guest-banner";
 import NavBar from "./components/nav-bar";
 import { MODES } from "./components/mode-toggle";
 import { Home, Create, Category, Categories, Item, MainMode, NotFound } from "./views";
-import "./index.css";
 
 const App = () => {
   const { clearErrors, errorFor } = useAppState();
@@ -20,7 +19,7 @@ const App = () => {
   return (
     <div id="app" className="d-flex flex-column h-100">
       <NavBar mode={mode} setMode={setMode} />
-      <div className="container flex-grow-1">
+      <main className="page flex-grow-1">
         {mode === MODES.MAIN ? (
           <MainMode />
         ) : (
@@ -37,7 +36,7 @@ const App = () => {
             </Routes>
           </>
         )}
-      </div>
+      </main>
       <Footer />
     </div>
   );

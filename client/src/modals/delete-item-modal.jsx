@@ -14,7 +14,7 @@ const DeleteItemModal = ({ setModal, modal, itemId }) => {
         <ModalBody>Are you sure you want to delete this item?</ModalBody>
         <ModalFooter>
           <Button
-            color="primary"
+            color="danger"
             onClick={async () => {
               // Leaving first can cancel the request before it's sent.
               const deleted = await deleteItem(itemId);

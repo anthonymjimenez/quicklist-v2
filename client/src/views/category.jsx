@@ -1,18 +1,17 @@
 import { useState } from "react";
 import { useParams } from "react-router";
-import { ERROR_SCOPE, useAppState } from "../state/app-state";
-import ItemList from "../containers/item-list";
-import AddItemFromCategory from "../forms/add-item-from-category";
 import ErrorMessage from "../components/error-message";
+import Loading from "../components/loading";
 import CategoryIcons from "../containers/category-icons";
+import ItemList from "../containers/item-list";
+import UrlForm from "../form-components/url-form";
 import EditCategoryForm from "../forms/edit-category-form";
 import DeleteCategoryModal from "../modals/delete-category-modal";
-import Loading from "../components/loading";
+import { ERROR_SCOPE, useAppState } from "../state/app-state";
 
 const Category = () => {
   const { id } = useParams();
-  const { ready, categories, errorFor, loading } = useAppState();
-
+  const { ready, categories, errorFor, loading, postItem } = useAppState();
   const category = categories.find((cat) => cat._id === id);
   const [edit, setEdit] = useState(false);
   const [deleteCategoryModal, setDeleteCategoryModal] = useState(false);
@@ -22,24 +21,27 @@ const Category = () => {
 
   return (
     <>
-      <AddItemFromCategory category={category} />
-      <ErrorMessage message={errorFor(ERROR_SCOPE.ADD, ERROR_SCOPE.CATEGORY)} />
-      {loading && <Loading loading={loading} />}
-      <h1>
-        {" "}
-        Category:{" "}
+      <div className="page-header">
         {edit ? (
           <EditCategoryForm category={category} setEdit={setEdit} />
         ) : (
-          <> {category?.title} </>
-        )}{" "}
-      </h1>
-      <CategoryIcons
-        setEdit={setEdit}
-        setDeleteModal={setDeleteCategoryModal}
+          <h1>{category.title}</h1>
+        )}
+        <CategoryIcons setEdit={setEdit} setDeleteModal={setDeleteCategoryModal} />
+      </div>
+      <UrlForm
+        buttonText="Add item"
+        onSubmit={(url) => postItem({ url, categories: [category._id] })}
       />
-
-      <ItemList items={category?.items} />
+      <div className="my-3">
+        <ErrorMessage message={errorFor(ERROR_SCOPE.ADD, ERROR_SCOPE.CATEGORY)} />
+        <Loading loading={loading} />
+      </div>
+      {category.items.length === 0 ? (
+        <p className="text-muted">Nothing saved here yet. Paste a product link above.</p>
+      ) : (
+        <ItemList items={category.items} />
+      )}
       {deleteCategoryModal && (
         <DeleteCategoryModal
           setModal={setDeleteCategoryModal}

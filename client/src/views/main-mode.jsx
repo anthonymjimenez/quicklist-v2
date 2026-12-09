@@ -34,7 +34,7 @@ const MainMode = () => {
   };
 
   return (
-    <div className="py-4">
+    <div className="notice">
       <h2>Main mode is still being built</h2>
       <p>
         Main mode will add accounts, so your lists follow you across devices.

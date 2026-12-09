@@ -3,7 +3,7 @@ import { Button, Form } from "reactstrap";
 import AddCategories from "../form-components/add-categories";
 
 // The add and remove tabs differ only in which lists they offer and what they save.
-const ItemCategoriesTab = ({ item, categories, save, onSaved }) => {
+const ItemCategoriesTab = ({ item, categories, save, buttonText, onSaved }) => {
   const [selected, setSelected] = useState([]);
 
   const submit = async (e) => {
@@ -14,7 +14,7 @@ const ItemCategoriesTab = ({ item, categories, save, onSaved }) => {
   return (
     <Form onSubmit={submit}>
       <AddCategories categories={categories} selected={selected} setSelected={setSelected} />
-      <Button>Submit</Button>
+      <Button disabled={categories.length === 0}>{buttonText}</Button>
     </Form>
   );
 };

@@ -21,7 +21,7 @@ const CreateItemTab = () => {
     <Form onSubmit={submit}>
       <CreateItem setUrl={setUrl} url={url} />
       <AddCategories categories={categories} selected={selected} setSelected={setSelected} />
-      <Button>Submit</Button>
+      <Button>Add item</Button>
     </Form>
   );
 };

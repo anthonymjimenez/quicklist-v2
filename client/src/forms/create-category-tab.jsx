@@ -15,7 +15,7 @@ const CreateCategoryTab = () => {
   return (
     <Form onSubmit={submit}>
       <CreateCategory setTitle={setTitle} title={title} />
-      <Button>Submit</Button>
+      <Button>Create list</Button>
     </Form>
   );
 };

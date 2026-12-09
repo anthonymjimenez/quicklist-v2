@@ -1,11 +1,11 @@
-import { FormGroup, Label, Input } from "reactstrap";
+import { FormGroup, Input, Label } from "reactstrap";
+
 const CreateCategory = ({ setTitle, title = "" }) => (
   <FormGroup>
-    <Label for="title">Title</Label>
+    <Label for="list-title">Title</Label>
     <Input
       type="text"
-      name="text"
-      id="title"
+      id="list-title"
       placeholder="Create new quicklist"
       value={title}
       onChange={(e) => setTitle(e.target.value)}

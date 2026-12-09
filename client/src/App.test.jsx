@@ -36,7 +36,7 @@ afterEach(cleanup);
 describe("pages", () => {
   it.each([
     ["/", /nothing but\s+URLS/],
-    ["/create", "Add new Item"],
+    ["/create", "Add new item"],
     ["/categories", /don't have any lists yet/],
     ["/category/missing", "This list isn't available."],
     ["/item/missing", "This item isn't available."],
@@ -53,8 +53,9 @@ describe("pages", () => {
     expect(await screen.findByText(/Trail Runner/)).toBeTruthy();
     cleanup();
     renderAt(`/item/${item._id}`);
-    expect(await screen.findByText(/Trail Runner \(\$50\.00\)/)).toBeTruthy();
-    expect(screen.getByText("Shoes")).toBeTruthy();
+    expect(await screen.findByRole("heading", { name: /Trail Runner/ })).toBeTruthy();
+    expect(screen.getByText("$50.00")).toBeTruthy();
+    expect(screen.getByRole("link", { name: "Shoes" })).toBeTruthy();
   });
 
   it("switches to the Main mode notice", async () => {
@@ -74,8 +75,8 @@ describe("working with lists", () => {
     fireEvent.click(await screen.findByLabelText("Shoes"));
     fireEvent.submit(url.closest("form"));
 
-    expect(await screen.findByText("Newly Updated")).toBeTruthy();
-    expect(screen.getByText(/Trail Runner/)).toBeTruthy();
+    expect(await screen.findByText("Newly updated")).toBeTruthy();
+    expect(screen.getByRole("link", { name: /Trail Runner/ })).toBeTruthy();
     expect(url.value).toBe("");
     expect(screen.getByLabelText("Shoes").checked).toBe(false);
   });
@@ -85,14 +86,11 @@ describe("working with lists", () => {
     renderAt(`/item/${item._id}`);
     expect(await screen.findByText("Shoes")).toBeTruthy();
 
-    const manage = screen.getAllByRole("button").find((button) =>
-      button.closest("#TooltipAddItems")
-    );
-    fireEvent.click(manage);
+    fireEvent.click(screen.getByRole("button", { name: "Add to or remove from lists" }));
     const dialog = await screen.findByRole("dialog");
-    fireEvent.click(within(dialog).getByText("Remove Item From Categories"));
+    fireEvent.click(within(dialog).getByText("Remove from lists"));
     fireEvent.click(within(dialog).getByLabelText("Shoes"));
-    fireEvent.click(within(dialog).getAllByRole("button", { name: "Submit" })[1]);
+    fireEvent.click(within(dialog).getByRole("button", { name: "Remove" }));
 
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
     expect(screen.queryByText("Shoes")).toBeNull();
@@ -101,10 +99,7 @@ describe("working with lists", () => {
   it("keeps the edit form open when a list name is rejected", async () => {
     const { list } = await seed();
     renderAt(`/category/${list._id}`);
-    await screen.findByText(/Category:/);
-
-    const [pencil] = screen.getAllByRole("button").filter((b) => b.closest("h1 + div"));
-    fireEvent.click(pencil);
+    fireEvent.click(await screen.findByRole("button", { name: "Rename list" }));
     const input = screen.getByDisplayValue("Shoes");
     fireEvent.change(input, { target: { value: "x" } });
     fireEvent.submit(input.closest("form"));

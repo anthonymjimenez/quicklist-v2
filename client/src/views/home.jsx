@@ -1,37 +1,31 @@
-import { Media } from "reactstrap";
-import ItemCard from "../components/item-card";
-import PublicItem from "../forms/public-item";
-import { ERROR_SCOPE, useAppState } from "../state/app-state";
+import { Link } from "react-router";
 import ErrorMessage from "../components/error-message";
+import ItemCard from "../components/item-card";
 import Loading from "../components/loading";
+import UrlForm from "../form-components/url-form";
+import { ERROR_SCOPE, useAppState } from "../state/app-state";
 
 const Home = () => {
-  const { publicItem, errorFor, loading } = useAppState();
+  const { publicItem, errorFor, loading, getPublicItem } = useAppState();
 
   return (
     <div className="home-page">
-      <Media
-        object
-        src="https://i.imgur.com/jG1INcW.png"
-        alt="Quicklist Icon"
-      />
-      <h2 className="mb-2">
-        Use web scraping technology to fetch and save items using nothing but
-        URLS!
-      </h2>
-
-      <PublicItem />
-      <br />
-      {loading && <Loading loading={loading} />}
-      <ErrorMessage message={errorFor(ERROR_SCOPE.PREVIEW)} />
+      <div className="hero">
+        <img className="hero-logo" src="https://i.imgur.com/jG1INcW.png" alt="Quicklist Icon" />
+        <h1>Use web scraping technology to fetch and save items using nothing but URLS!</h1>
+        <UrlForm buttonText="Submit" onSubmit={(url) => getPublicItem({ url })} />
+        <div className="mt-3">
+          <Loading loading={loading} />
+        </div>
+        <ErrorMessage message={errorFor(ERROR_SCOPE.PREVIEW)} />
+      </div>
       {publicItem && (
-        <>
-          <h4>
-            {" "}
-            Like it? Create a list to start saving items like this one.{" "}
-          </h4>
-          <ItemCard item={publicItem} isPublic={true} />{" "}
-        </>
+        <div className="preview">
+          <p className="text-center">
+            Like it? <Link to="/create">Create a list</Link> to start saving items like this one.
+          </p>
+          <ItemCard item={publicItem} isPublic />
+        </div>
       )}
     </div>
   );

@@ -1,25 +1,25 @@
 import { useState } from "react";
+import { Button, Form, Input, InputGroup, Label } from "reactstrap";
 import { useAppState } from "../state/app-state";
-import { Form, Input, Button } from "reactstrap";
 
 const EditCategoryForm = ({ category, setEdit }) => {
-  const [title, setTitle] = useState(category?.title);
+  const [title, setTitle] = useState(category.title);
   const { updateCategory } = useAppState();
+
+  const submit = async (e) => {
+    e.preventDefault();
+    if (await updateCategory(category._id, { title })) setEdit(false);
+  };
+
   return (
-    <Form
-      onSubmit={async (e) => {
-        e.preventDefault();
-        if (await updateCategory(category._id, { title })) setEdit(false);
-      }}
-    >
-      <h2>
-        <Input
-          type="text"
-          value={title}
-          onChange={(e) => setTitle(e.target.value)}
-        ></Input>
-      </h2>
-      <Button>Submit</Button>
+    <Form className="flex-grow-1" onSubmit={submit}>
+      <Label for="rename-list" className="visually-hidden">
+        List name
+      </Label>
+      <InputGroup>
+        <Input id="rename-list" value={title} onChange={(e) => setTitle(e.target.value)} />
+        <Button>Save</Button>
+      </InputGroup>
     </Form>
   );
 };
